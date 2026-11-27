@@ -1,0 +1,16 @@
+# База данных
+db.sqlite3
+
+# Кеш Python
+__pycache__/
+*.py[cod]
+
+# Виртуальное окружение
+venv/
+.venv/
+
+# Настройки VS Code
+.vscode/
+
+# Секретные данные
+.env

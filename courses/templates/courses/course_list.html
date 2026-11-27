@@ -1,0 +1,24 @@
+{% extends 'courses/base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Доступные курсы</h2>
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ course.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ course.instructor.last_name }} {{ course.instructor.first_name }}</h6>
+                <p class="card-text">{{ course.description|truncatewords:15 }}</p>
+                <h4 class="text-success">{{ course.price }} ₽</h4>
+                <a href="{% url 'course_detail' course.pk %}" class="btn btn-primary w-100">Подробнее</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <p>Курсов пока нет. Добавьте их через <a href="/admin/">админку</a>.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'courses/base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Мои курсы</h2>
+<ul class="list-group shadow-sm">
+    {% for enrollment in enrollments %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-1">{{ enrollment.course.title }}</h5>
+                <small class="text-muted">Куплен: {{ enrollment.created_at|date:"d.m.Y" }}</small>
+            </div>
+            <span class="badge bg-success rounded-pill p-2">Оплачен</span>
+        </li>
+    {% empty %}
+        <li class="list-group-item text-center">
+            Вы еще не купили ни одного курса. <a href="/">Перейти к каталогу</a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}
